@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Il tuo piano giornaliero — schiena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#101012;
+    --panel:#1A1A1D;
+    --panel-2:#232327;
+    --ink:#ECECEC;
+    --muted:#9B9BA0;
+    --teal:#54C9B8;
+    --teal-dim:#15302C;
+    --good:#5FCB8C;
+    --good-soft:#152E1F;
+    --stop:#F0925A;
+    --stop-soft:#2D1C12;
+    --alarm:#FF6F76;
+    --alarm-soft:#2C1417;
+    --line:#2B2B30;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    font-size:18px;
+    line-height:1.6;
+    padding:0 0 64px;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{
+    padding:42px 0 30px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:8px;
+  }
+  .eyebrow{
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--teal);font-weight:600;margin:0 0 10px;
+  }
+  h1{
+    font-family:'Bricolage Grotesque','Inter',sans-serif;
+    font-weight:800;font-size:34px;line-height:1.1;margin:0 0 12px;
+    letter-spacing:-.01em;color:#FAFAFA;
+  }
+  header p{margin:0;color:var(--muted);font-size:17px;max-width:46ch}
+  header p b{color:var(--ink)}
+
+  /* Sections */
+  section{padding:30px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  h2{
+    font-family:'Bricolage Grotesque','Inter',sans-serif;
+    font-weight:700;font-size:23px;margin:0 0 4px;letter-spacing:-.01em;color:#FAFAFA;
+  }
+  .sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+
+  /* Exercise steps */
+  ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+  ol.steps li{
+    counter-increment:s;position:relative;
+    padding:14px 0 14px 52px;border-top:1px solid var(--line);
+  }
+  ol.steps li:first-child{border-top:none}
+  ol.steps li::before{
+    content:counter(s);position:absolute;left:0;top:13px;
+    width:34px;height:34px;border-radius:50%;
+    background:var(--teal-dim);color:var(--teal);
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-size:17px;
+  }
+  .cue{
+    margin-top:14px;background:var(--teal-dim);color:var(--teal);
+    border-radius:14px;padding:14px 16px;font-weight:500;font-size:16px;
+  }
+  .cue strong{font-weight:700;color:#9BE6DB}
+
+  /* Stop rule */
+  .rule{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--radius);margin-bottom:12px}
+  .rule.up{background:var(--good-soft)}
+  .rule.down{background:var(--stop-soft)}
+  .arrow{font-size:30px;line-height:1;flex:0 0 auto;margin-top:2px}
+  .rule.up .arrow{color:var(--good)}
+  .rule.down .arrow{color:var(--stop)}
+  .rule h3{margin:0 0 3px;font-size:17px;font-weight:700}
+  .rule.up h3{color:var(--good)}
+  .rule.down h3{color:var(--stop)}
+  .rule p{margin:0;font-size:16px;color:var(--ink)}
+
+  /* Day list */
+  .day{margin:0;padding:0;list-style:none}
+  .day li{padding:16px 0;border-top:1px solid var(--line)}
+  .day li:first-child{border-top:none}
+  .day b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px;margin-bottom:3px;color:#FAFAFA}
+  .day span{color:var(--muted);font-size:16px;line-height:1.55}
+
+  /* Emergency */
+  .alarm{background:var(--alarm-soft);border-radius:var(--radius);padding:22px}
+  .alarm h2{color:var(--alarm);display:flex;align-items:center;gap:10px}
+  .alarm ul{margin:6px 0 16px;padding-left:20px}
+  .alarm li{margin:7px 0;font-size:16px;color:var(--ink)}
+  .alarm .go{
+    display:inline-block;background:var(--alarm);color:#1A1012;font-weight:700;
+    padding:12px 18px;border-radius:12px;font-size:16px;
+  }
+
+  /* Search helper (signature) */
+  .helper{background:var(--panel);border-radius:22px;padding:26px 22px}
+  .helper .label{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;margin:0 0 4px;color:#FAFAFA}
+  .helper .hint{color:var(--muted);font-size:15px;margin:0 0 16px}
+  #q{
+    width:100%;border:2px solid var(--line);border-radius:14px;
+    padding:15px 16px;font-size:17px;font-family:inherit;color:var(--ink);
+    background:var(--panel-2);outline:none;
+  }
+  #q::placeholder{color:var(--muted)}
+  #q:focus{border-color:var(--teal)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .chip{
+    border:1px solid var(--line);background:var(--panel-2);color:var(--teal);
+    border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;
+    cursor:pointer;font-family:inherit;
+  }
+  .chip:hover,.chip:focus-visible{background:var(--teal-dim);border-color:var(--teal);outline:none}
+  #answers{margin-top:18px}
+  .card{
+    background:var(--panel-2);border-left:4px solid var(--teal);border-radius:12px;
+    padding:16px 18px;margin-bottom:12px;animation:fade .25s ease;
+  }
+  .card.red{border-left-color:var(--alarm)}
+  .card h4{margin:0 0 6px;font-size:17px;font-weight:700;font-family:'Bricolage Grotesque',sans-serif;color:#FAFAFA}
+  .card.red h4{color:var(--alarm)}
+  .card p{margin:0;font-size:16px;color:var(--ink)}
+  .empty{color:var(--muted);font-size:16px;padding:4px 2px}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.card{animation:none}}
+
+  footer{padding-top:26px;color:var(--muted);font-size:14px;line-height:1.6}
+  footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Il tuo piano giornaliero</p>
+    <h1>Mal di schiena con sciatica</h1>
+    <p>Muoverti nel modo giusto aiuta a far rientrare il dolore. Ecco cosa fare ogni giorno. I tuoi esercizi vanno in <b>estensione</b> (la schiena si inarca all'indietro).</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- Exercise -->
+  <section>
+    <h2>L'esercizio principale</h2>
+    <p class="sub">Estensione da sdraiato (a pancia in giù)</p>
+    <ol class="steps">
+      <li>Sdraiati a pancia in giù. Resta 2 minuti e respira piano.</li>
+      <li>Sollevati appoggiandoti sui gomiti. Resta così 1–2 minuti.</li>
+      <li>Ora appoggia le mani e spingi: le braccia si raddrizzano e la schiena si inarca. Il bacino resta sul pavimento.</li>
+      <li>Sali e scendi lentamente. Ripeti 10 volte.</li>
+      <li>Fallo ogni 2–3 ore durante il giorno.</li>
+    </ol>
+    <p class="cue"><strong>Come deve sembrare:</strong> la schiena si curva all'indietro, la pancia resta vicino al pavimento. Movimento lento, senza forzare.</p>
+  </section>
+
+  <!-- Stop rule -->
+  <section>
+    <h2>La regola più importante</h2>
+    <p class="sub">Guarda dove va il dolore alla gamba</p>
+    <div class="rule up">
+      <div class="arrow" aria-hidden="true">↑</div>
+      <div>
+        <h3>Il dolore RISALE verso la schiena</h3>
+        <p>Stai andando bene. Continua con l'esercizio.</p>
+      </div>
+    </div>
+    <div class="rule down">
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div>
+        <h3>Il dolore SCENDE più giù nella gamba</h3>
+        <p>Fermati subito con l'esercizio e scrivimi. Non insistere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The day -->
+  <section>
+    <h2>La tua giornata</h2>
+    <ul class="day">
+      <li><b>Appena sveglio (prima ora)</b><span>Non piegarti in avanti e non stare curvo. È il momento in cui la schiena è più delicata. Fai l'esercizio in estensione leggero.</span></li>
+      <li><b>Cambia spesso posizione</b><span>30 minuti seduto, poi 30 minuti in piedi. Non restare fermo a lungo nella stessa posizione.</span></li>
+      <li><b>Quando sei seduto</b><span>Metti un cuscino o un asciugamano arrotolato dietro la parte bassa della schiena. La schiena resta dritta, mai curva in avanti.</span></li>
+      <li><b>Quando sollevi qualcosa</b><span>Piega le ginocchia e le anche, schiena dritta. Tieni l'oggetto vicino al corpo. Mai curvare la schiena per raccogliere da terra.</span></li>
+      <li><b>La sera</b><span>Se dopo una giornata seduto i sintomi tornano, fai 5–10 estensioni leggere.</span></li>
+      <li><b>La notte</b><span>Spesso si sta meglio a pancia in giù o sulla schiena. Evita di dormire tutto raggomitolato in avanti.</span></li>
+    </ul>
+  </section>
+
+  <!-- Emergency -->
+  <section>
+    <div class="alarm">
+      <h2><span aria-hidden="true">⚠️</span> Vai subito al pronto soccorso se…</h2>
+      <ul>
+        <li>Non senti più la zona tra le gambe (come una sella), o senti formicolio/intorpidimento all'inguine.</li>
+        <li>Non riesci più a controllare la pipì o le feci.</li>
+        <li>Senti una debolezza forte e improvvisa in una o tutte e due le gambe.</li>
+      </ul>
+      <span class="go">Pronto soccorso — non aspettare</span>
+    </div>
+  </section>
+
+  <!-- Search helper -->
+  <section>
+    <div class="helper">
+      <p class="label">Non sai cosa fare adesso?</p>
+      <p class="hint">Scrivi la tua situazione qui sotto, o tocca una delle domande.</p>
+      <input id="q" type="text" placeholder="Es. formicolio, mattina, seduto, sollevare…" autocomplete="off" aria-label="Cerca cosa fare" />
+      <div class="chips" id="chips"></div>
+      <div id="answers"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Questo foglio è preparato per te. <b>Non sostituisce il tuo fisioterapista.</b> Nel dubbio, scrivimi prima di insistere con un esercizio.</p>
+    <p><b>Fisioterapista:</b> Davide · [telefono / contatto]</p>
+  </footer>
+
+</div>
+
+<script>
+  // Closed, approved knowledge base. No free-text generation.
+  const KB = [
+    { id:'esercizio', kws:['esercizio','esercizi','come faccio','come si fa','press up','pressup','estensione','inarcare','schiena indietro'],
+      title:'Come fare l\'esercizio', body:'Sdraiati a pancia in giù, poi spingi sulle mani fino a inarcare la schiena, tenendo il bacino sul pavimento. Sali e scendi lento, 10 volte. Ripeti ogni 2–3 ore.' },
+    { id:'mattina', kws:['mattina','mattino','sveglia','svegliato','appena alzato','alzato','colazione'],
+      title:'È mattina', body:'Nella prima ora dopo il risveglio non piegarti in avanti e non stare curvo (lavandino, scarpe, letto). Fai l\'esercizio in estensione, leggero. La schiena è più delicata appena svegli.' },
+    { id:'seduto', kws:['seduto','sedia','scrivania','ufficio','computer','divano','sto seduto'],
+      title:'Sei seduto da un po\'', body:'Dopo 30 minuti alzati e stai in piedi o cammina. Quando sei seduto metti un cuscino dietro la schiena bassa e tienila dritta, mai curva in avanti.' },
+    { id:'piedi', kws:['in piedi','stare in piedi','alzato in piedi','cammino','camminare'],
+      title:'Sei in piedi', body:'Bene. Alterna: circa 30 minuti in piedi e 30 minuti seduto. Stare sempre nella stessa posizione, in piedi o seduto, non aiuta.' },
+    { id:'sollevare', kws:['sollevare','peso','pesante','borsa','spesa','raccogliere','prendere da terra','bambino','figlio'],
+      title:'Devi sollevare qualcosa', body:'Piega le ginocchia e le anche, non la schiena. Tieni l\'oggetto vicino al corpo e la schiena dritta. Se è troppo pesante, fatti aiutare.' },
+    { id:'notte', kws:['notte','dormire','letto','sonno','sdraiato','posizione per dormire'],
+      title:'È ora di dormire', body:'Di solito si sta meglio a pancia in giù o sulla schiena. Evita di dormire tutto raggomitolato in avanti. Se ti svegli rigido, fai qualche estensione leggera prima di alzarti del tutto.' },
+    { id:'guida', kws:['guida','guidare','macchina','auto','viaggio','viaggiare','treno','aereo'],
+      title:'Devi stare seduto a lungo (auto, treno)', body:'Metti un cuscino dietro la schiena bassa per tenerla dritta. Fai una pausa ogni 30 minuti: scendi, stai in piedi e fai qualche estensione.' },
+    { id:'peggio', kws:['formicolio','formicola','gamba','scende','peggio','peggiorato','più giù','piede','sciatica','brucia gamba'],
+      title:'Il dolore scende nella gamba', red:true, body:'Fermati con l\'esercizio. Se il dolore o il formicolio SCENDE più in basso nella gamba, è il segnale di stop: non insistere e scrivimi. Va bene invece se il dolore risale verso la schiena.' },
+    { id:'forte', kws:['dolore forte','molto dolore','non passa','non riesco','bloccato','acuto'],
+      title:'Il dolore è forte e non passa', red:true, body:'Mettiti in una posizione comoda (spesso a pancia in giù appoggiato sui gomiti) e muoviti poco ma spesso. Se non migliora, scrivimi. Se hai i segnali del pronto soccorso elencati sopra, vai subito in ospedale.' },
+  ];
+
+  const chipDefs = [
+    ['Ho formicolio alla gamba','formicolio'],
+    ['È mattina presto','mattina'],
+    ['Sono seduto da tanto','seduto'],
+    ['Devo sollevare un peso','sollevare'],
+    ['Come faccio l\'esercizio','esercizio'],
+    ['Non riesco a dormire','notte'],
+  ];
+
+  const q = document.getElementById('q');
+  const answers = document.getElementById('answers');
+  const chipBox = document.getElementById('chips');
+
+  chipDefs.forEach(([label, term]) => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.textContent = label;
+    b.addEventListener('click', () => { q.value = term; render(term); q.focus(); });
+    chipBox.appendChild(b);
+  });
+
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+
+  function search(text){
+    const t = norm(text).trim();
+    if(!t) return [];
+    return KB.filter(item => item.kws.some(k => {
+      const nk = norm(k);
+      return t.includes(nk) || nk.includes(t) || t.split(/\s+/).some(w => w.length>2 && nk.includes(w));
+    }));
+  }
+
+  function render(text){
+    const hits = search(text);
+    answers.innerHTML = '';
+    if(!norm(text).trim()){ return; }
+    if(hits.length === 0){
+      answers.innerHTML = '<p class="empty">Non ho una risposta pronta per questo. Se ti senti bene, fai l\'esercizio in estensione e scrivimi. Se hai uno dei segnali del pronto soccorso qui sopra, vai subito in ospedale.</p>';
+      return;
+    }
+    hits.forEach(h => {
+      const c = document.createElement('div');
+      c.className = 'card' + (h.red ? ' red' : '');
+      c.innerHTML = '<h4>'+h.title+'</h4><p>'+h.body+'</p>';
+      answers.appendChild(c);
+    });
+  }
+
+  q.addEventListener('input', e => render(e.target.value));
+</script>
+</body>
+</html>
